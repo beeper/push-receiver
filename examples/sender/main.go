@@ -35,7 +35,7 @@ func main() {
 }
 
 func realMain(ctx context.Context, credentialsFilename string, ttl int, registrationToken, topic string) {
-	opt := option.WithCredentialsFile(credentialsFilename)
+	opt := option.WithAuthCredentialsFile(option.ServiceAccount, credentialsFilename)
 	config := firebase.Config{}
 	app, err := firebase.NewApp(ctx, &config, opt)
 	if err != nil {
@@ -60,6 +60,7 @@ func realMain(ctx context.Context, credentialsFilename string, ttl int, registra
 			Title: "Hello world",
 			Body:  fmt.Sprintf("Test: %s", time.Now()),
 		},
+		//lint:ignore SA1019 the receiver registers GCM tokens, which aren't Firebase installation IDs
 		Token: registrationToken,
 		Topic: topic,
 	}
