@@ -33,7 +33,7 @@ func main() {
 }
 
 func realMain(ctx context.Context, credentialsFilename string, unsubscribe bool, registrationToken, topic string) {
-	opt := option.WithCredentialsFile(credentialsFilename)
+	opt := option.WithAuthCredentialsFile(option.ServiceAccount, credentialsFilename)
 	config := firebase.Config{}
 	app, err := firebase.NewApp(ctx, &config, opt)
 	if err != nil {
